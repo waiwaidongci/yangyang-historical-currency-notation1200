@@ -6,6 +6,16 @@
 
 用 `fixtures/river-ledger-folio.json` 向新库录入河东抄件，可重复试导。运行 `python3 -m service demo` 会把 1865 年的 `2 c + 1/2 m` 核对为 `49/2` 个记账基准单位，遇到另一份有不同系数的抄件时保留两种解释。原抄件恢复上线后由档案员确认。
 
+## 停查月报
+
+`flag-evidence`（停查）与 `clear-evidence`（解封）可携带 `month`（`YYYY-MM`，缺省取当前月）。一宗读数从能查到的停查记到解封算一次停查；同一宗续封跨月也只算一次，由系统按停查开始月归期。`suspension-monthly-report` 给出指定月份的对账月报，`close-suspension-month` 把该月口径冻结。
+
+- 报障员按停查月（`flag_month`）对账，复通员按解封月（`clear_month`）对账，两份对账视图都在月报里。
+- 月报的 `still_suspended_at_month_end` 列出月底仍处于停查的宗数，`carried_from_earlier_months` 标出其中从上月延续、本月并未新停的宗数。
+- 已冻结的月份拒绝再写入停查或解封（`month_closed`）。解封早于停查月返回 `month_out_of_order`。
+- 晚到的解封记录若把一次停查拆到两个期：停查月已冻结时，解封不回改原期，而是记入解封所在开放月的 `report_correction`（下期补差）。原期号仍能查到当时发出的宗数，其 `frozen_incident_sequence` 与各项计数保持不变。
+- 冻结、停查、解封都按既有回执与序号规则幂等：重试不新增月报、不新增宗案、不推进序号。
+
 ## 边界与退化
 
 - 分母零、账簿有效年份前后颠倒或同一符号重复标定均进入隔离。

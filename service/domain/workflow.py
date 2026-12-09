@@ -37,6 +37,8 @@ ACTIONS = {
     'observation-timeline': decisions.timeline,
     'observation-review-queue': decisions.review_queue,
     'preview-withdrawal-impact': withdrawals.impact,
+    'close-suspension-month': withdrawals.close_month,
+    'suspension-monthly-report': withdrawals.monthly_report,
     'explain-retrieval': postings.explain_retrieval,
 }
 

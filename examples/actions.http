@@ -91,3 +91,52 @@ Content-Type: application/json
   "year": 1865,
   "ledger": "Old Quay"
 }
+
+###
+
+# 5. 停查开始（带月份）Expected HTTP 200
+POST {{base}}/v1/actions/flag-evidence
+Content-Type: application/json
+
+{
+  "incident": "editorial-hold",
+  "record": "river-teller",
+  "effect": "block",
+  "cause": "Source discrepancy under review",
+  "month": "2026-01",
+  "expected_incident_sequence": 0
+}
+
+###
+
+# 6. 停查月报 Expected HTTP 200
+POST {{base}}/v1/actions/suspension-monthly-report
+Content-Type: application/json
+
+{
+  "month": "2026-01"
+}
+
+###
+
+# 7. 冻结该月口径 Expected HTTP 200
+POST {{base}}/v1/actions/close-suspension-month
+Content-Type: application/json
+
+{
+  "month": "2026-01"
+}
+
+###
+
+# 8. 解封（原停查月已冻结时，在解封月补差）Expected HTTP 200
+POST {{base}}/v1/actions/clear-evidence
+Content-Type: application/json
+
+{
+  "incident": "editorial-hold",
+  "cause": "Source team completed review",
+  "month": "2026-02",
+  "expected_incident_sequence": 1
+}
+
